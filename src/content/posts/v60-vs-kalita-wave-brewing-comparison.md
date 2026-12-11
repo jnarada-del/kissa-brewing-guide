@@ -11,7 +11,7 @@ imageAlt: "木のカウンターに並んだ白い円すいドリッパーとス
 beansOrLeaves: "中煎り珈琲豆 20g（中細挽き）"
 waterAmount: "お湯 300ml（軟水）"
 temperature: "92℃"
-brewTime: "2分30秒〜3分30秒"
+brewTime: "約3分"
 steps:
   - time: "0:00〜0:30"
     water: 40
