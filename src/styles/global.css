@@ -233,6 +233,26 @@
   font-weight: 700;
 }
 
+/* 本文中の図版（16:10の横長写真＋直後のキャプション1行） */
+.prose-kissa img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 40px 0 10px;
+  border: 1px solid #E5DFD5;
+  background-color: #FFFFFF;
+}
+
+.prose-kissa img + p {
+  margin-top: 0;
+  margin-bottom: 40px;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: #5F5651;
+  letter-spacing: 0.02em;
+}
+
 /* HTMLテーブル（比較表） */
 .table-scroll-wrapper {
   width: 100%;
