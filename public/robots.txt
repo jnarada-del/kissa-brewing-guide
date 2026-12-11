@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kissa-ratio.pages.dev/sitemap-index.xml
+Sitemap: https://kissa-brewing-guide.pages.dev/sitemap-index.xml

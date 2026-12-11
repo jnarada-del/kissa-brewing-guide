@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="喫茶比率帖">
+  <rect width="64" height="64" rx="13" fill="#F7F4EF"/>
+  <!-- 湯気 -->
+  <path d="M25.5 18c0-2.6 2.6-2.6 2.6-5.4" fill="none" stroke="#B87333" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M35.9 18c0-2.6 2.6-2.6 2.6-5.4" fill="none" stroke="#B87333" stroke-width="2.3" stroke-linecap="round"/>
+  <!-- 茶碗（縁から胴へ） -->
+  <path d="M14.5 28.5h35c0 10.4-7.6 18-17.5 18s-17.5-7.6-17.5-18Z" fill="#FFFFFF" stroke="#3B2820" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- 縁のライン -->
+  <path d="M12 28.5h40" fill="none" stroke="#3B2820" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- 中の茶（抹茶の照り） -->
+  <path d="M20.6 31h22.8c-.7 6.5-5.4 11.2-11.4 11.2S21.3 37.5 20.6 31Z" fill="#5A7247" opacity="0.32"/>
+  <!-- 高台 -->
+  <path d="M27.4 46.5v2.9h9.2v-2.9" fill="none" stroke="#3B2820" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- 受け皿 -->
+  <path d="M17 53h30" fill="none" stroke="#3B2820" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

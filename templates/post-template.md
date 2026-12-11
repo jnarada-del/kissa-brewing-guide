@@ -6,7 +6,7 @@ updatedDate: 2026-12-11
 category: "hand-drip" # "hand-drip" | "japanese-tea" | "recipe-comparison" | "equipment-guide"
 drinkType: "coffee" # "coffee" | "tea"
 ratioBadge: "1:15 / 92℃"
-image: "/images/posts/sample-post.svg"
+image: "/images/posts/sample-post.jpg"
 imageAlt: "記事のアイキャッチ画像の説明文"
 beansOrLeaves: "中煎り珈琲豆 15g（中細挽き）"
 waterAmount: "お湯 225ml（軟水）"
@@ -46,3 +46,15 @@ draft: false
 ## まとめ
 
 本記事の要点を振り返ります。
+
+---
+
+## 執筆時の表記ルール（必ず守る）
+
+- **全角記号の隣で `**`（太字）を閉じない。** 日本語の全角括弧 `）`、句読点 `、`「。」などのすぐ後ろに `**` を置くと、CommonMark の強調が閉じられず、画面に記号がそのまま表示される。
+  - NG: `…の比率（ブリューレシオ）**が毎回変わる` → 閉じ `**` の前が `）`、後ろが `が` になり強調が成立しない。
+  - OK（括弧を強調の外に出す）: `…の比率**（ブリューレシオ）が毎回変わる`
+  - OK（後ろに半角スペースを空ける）: `…の比率（ブリューレシオ）** が毎回変わる`
+- 太字は 1 段落に 1〜2 箇所まで。見出し・表内の強調は最小限にし、数値（g / ml / ℃ / 分・秒）だけを太字にするのが基本。
+- 公開前に、ビルド後の HTML に `**` が文字として残っていないか確認する（`grep '\*\*' dist/posts/**/*.html`）。
+- 画像は文字が入っていない 1:1 の実写・スタジオ写真（Warm Kissa & Minimal Magazine トーン）を使い、`imageAlt` には日本語で内容を具体的に書く。SVG は OG 画像に使わない。

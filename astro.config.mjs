@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import { rehypeTableWrapper } from './src/config/rehype-table-wrapper.mjs';
 
 export default defineConfig({
-  site: 'https://kissa-ratio.pages.dev',
+  site: 'https://kissa-brewing-guide.pages.dev',
   output: 'static',
   integrations: [
     tailwind({

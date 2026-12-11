@@ -1,0 +1,78 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CATEGORIES } from '@/config/site';
+
+const categories = Object.values(CATEGORIES);
+---
+
+<BaseLayout
+  title="ページが見つかりませんでした"
+  description="お探しのページは見つかりませんでした。喫茶比率帖のトップページ、またはカテゴリー一覧から、今日の一杯のレシピをお探しください。"
+>
+  <article class="max-w-article mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-16 text-center">
+    <p class="font-serif text-6xl sm:text-7xl leading-none text-roast/60 tracking-widest" aria-hidden="true">
+      404
+    </p>
+
+    <h1 class="mt-5 font-serif text-xl sm:text-2xl font-bold text-espresso leading-snug">
+      このページは、湯気の向こうに消えてしまったようです
+    </h1>
+
+    <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed">
+      お探しのページは移動したか、削除された可能性があります。<br class="hidden sm:inline" />
+      よろしければ、トップページに戻って、今日の一杯を探してみてください。
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href="/"
+        class="inline-flex items-center justify-center min-h-[44px] px-6 text-sm text-washi bg-espresso hover:bg-roast transition-colors rounded-sm"
+      >
+        トップページへ戻る
+      </a>
+      <a
+        href="/#latest"
+        class="inline-flex items-center justify-center min-h-[44px] px-6 text-sm text-espresso bg-surface border border-border hover:border-espresso transition-colors rounded-sm"
+      >
+        記事一覧を見る
+      </a>
+    </div>
+
+    <nav aria-label="カテゴリー" class="mt-14 pt-8 border-t border-border">
+      <p class="text-[10px] tracking-[0.2em] text-muted uppercase">Categories</p>
+      <ul class="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+        {
+          categories.map((category) => (
+            <li>
+              <a
+                href={`/category/${category.slug}`}
+                class="text-sm text-ink hover:text-roast border-b border-transparent hover:border-roast transition-colors py-1"
+              >
+                {category.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <section class="mt-12 mx-auto max-w-md bg-surface border border-border rounded-sm p-5 sm:p-6 text-left">
+      <p class="text-xs tracking-widest text-muted uppercase">はじめての方へ</p>
+      <p class="mt-2 text-sm text-muted leading-relaxed">
+        おうち喫茶の基本は、豆・茶葉とお湯の比率、湯温、抽出時間を数値で押さえることから。まずは標準レシピの2本をお試しください。
+      </p>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li>
+          <a href="/posts/hand-drip-golden-ratio/" class="text-espresso hover:text-roast transition-colors">
+            ハンドドリップ珈琲の黄金比「1:15」完全ガイド
+          </a>
+        </li>
+        <li>
+          <a href="/posts/matcha-sencha-temperature-guide/" class="text-espresso hover:text-roast transition-colors">
+            日本茶・抹茶の湯温ガイド｜70℃と80℃で変わる旨味・渋み
+          </a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</BaseLayout>

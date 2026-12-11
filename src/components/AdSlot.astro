@@ -1,28 +1,42 @@
 ---
+import { ADSENSE } from '@/config/site';
+
 interface Props {
   position: 'in-article' | 'after-recipe';
 }
 
 const { position } = Astro.props;
+const client = ADSENSE.client;
+const slot = ADSENSE.slots[position];
+
+// AdSense の client / slot ID が未設定のあいだは、空の「スポンサーリンク」枠を
+// 一切描画しない。src/config/site.ts に ID を入れるだけで有効になる。
+const isEnabled = Boolean(client && slot);
 const minHeightClass = position === 'after-recipe' ? 'min-h-[120px]' : 'min-h-[250px]';
 ---
 
-<aside
-  aria-label="スポンサーリンク"
-  data-ad-position={position}
-  class:list={[
-    'my-8 w-full flex flex-col items-center justify-center bg-surface border border-border rounded-sm p-3',
-    minHeightClass,
-  ]}
->
-  <span class="text-[10px] tracking-widest text-muted uppercase mb-1">
-    スポンサーリンク
-  </span>
-  <!--
-    Google AdSense 広告ユニットをここに配置してください。
-    CLS（Cumulative Layout Shift）を防ぐため min-height が予約されています。
-  -->
-  <div class="w-full h-full flex items-center justify-center text-xs text-muted/70">
-    <!-- AdSense Slot: {position} -->
-  </div>
-</aside>
+{
+  isEnabled && (
+    <aside
+      aria-label="スポンサーリンク"
+      data-ad-position={position}
+      class:list={[
+        'my-8 w-full flex flex-col items-center justify-center bg-surface border border-border rounded-sm p-3',
+        minHeightClass,
+      ]}
+    >
+      <span class="text-[10px] tracking-widest text-muted uppercase mb-1">スポンサーリンク</span>
+      <ins
+        class="adsbygoogle block w-full"
+        style="display:block"
+        data-ad-client={client}
+        data-ad-slot={slot}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
+      <script is:inline>
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </aside>
+  )
+}

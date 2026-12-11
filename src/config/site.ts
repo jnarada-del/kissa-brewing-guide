@@ -3,13 +3,27 @@ export const SITE = {
   subtitle: 'おうち喫茶のための珈琲・日本茶 抽出比率ガイド',
   description:
     'ハンドドリップ珈琲、日本茶・抹茶の黄金比や湯温、抽出時間の違いを丁寧に比較・解説する、自宅喫茶のための抽出レシピガイド。',
-  url: 'https://kissa-ratio.pages.dev',
+  url: 'https://kissa-brewing-guide.pages.dev',
   lang: 'ja',
   locale: 'ja_JP',
   author: '喫茶比率帖 編集部',
   email: 'hello@example.com',
   formAction: 'https://formspree.io/f/your-form-id', // FormspreeまたはWeb3Formsのエンドポイントを設定
 } as const;
+
+// Google AdSense — 実際の ID を入れるまで広告枠は一切レンダリングされない。
+// client を 'ca-pub-XXXXXXXXXXXXXXXX' 形式で入れ、各 position の data-ad-slot を
+// 設定すると、AdSlot とローダースクリプトが自動で有効になる。
+export const ADSENSE: {
+  client: string;
+  slots: Record<'in-article' | 'after-recipe', string>;
+} = {
+  client: '',
+  slots: {
+    'in-article': '',
+    'after-recipe': '',
+  },
+};
 
 export type CategorySlug =
   | 'hand-drip'

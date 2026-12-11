@@ -22,7 +22,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
     </section>
 
     <!-- 2カラム・マガジンリストレイアウト（モバイル1カラム） -->
-    <section aria-label="最新記事一覧">
+    <section aria-label="最新記事一覧" id="latest">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
         {posts.map((post) => <PostCard post={post} />)}
       </div>
