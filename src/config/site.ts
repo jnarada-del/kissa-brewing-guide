@@ -7,8 +7,11 @@ export const SITE = {
   lang: 'ja',
   locale: 'ja_JP',
   author: '喫茶比率帖 編集部',
-  email: 'hello@example.com',
-  formAction: 'https://formspree.io/f/your-form-id', // FormspreeまたはWeb3Formsのエンドポイントを設定
+  email: 'jnarada@gmail.com',
+  // お問い合わせフォーム（Web3Forms）。access_key はクライアントサイドで使う公開キー。
+  formAction: 'https://api.web3forms.com/submit',
+  formAccessKey: '1bbdd118-a5b6-43a8-8458-dffbd3a15513',
+  formThanksPath: '/contact/thanks/',
 } as const;
 
 // Google AdSense — 実際の ID を入れるまで広告枠は一切レンダリングされない。

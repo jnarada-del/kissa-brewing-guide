@@ -10,7 +10,10 @@ export default defineConfig({
     tailwind({
       applyBaseStyles: false,
     }),
-    sitemap(),
+    sitemap({
+      // サンクスページは検索結果に出す必要がない（noindex）。
+      filter: (page) => !page.includes('/contact/thanks'),
+    }),
   ],
   markdown: {
     rehypePlugins: [rehypeTableWrapper],

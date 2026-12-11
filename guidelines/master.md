@@ -115,6 +115,6 @@ draft: false # true로 두면 빌드에서 제외됨
 ## 7. 초기 인수인계 체크리스트
 - [x] 기존 샘플 2개 포스트의 임시 SVG 이미지를 고품질 실사 이미지로 교체 (2026-12-11, 1200×1200 JPG)
 - [x] `src/config/site.ts`, `astro.config.mjs`, `public/robots.txt`, `guidelines/master.md`의 사이트 URL을 `https://kissa-brewing-guide.pages.dev`로 통일 (2026-12-11)
-- [ ] `src/config/site.ts`의 `formAction`에 실제 Formspree/Web3Forms 엔드포인트 연결하기 (수신 메일 주소 확정 필요)
+- [x] `src/config/site.ts`의 `formAction`에 실제 Web3Forms 엔드포인트 연결 (2026-12-11, 수신 메일 `jnarada@gmail.com` 확정)
 - [x] 404 페이지·파비콘 추가, 빈 광고 슬롯 가드, 본문 `**` 깨짐 수정 (2026-12-11)
 - [ ] 초기 카테고리별(ハンドドリップ, 日本茶・抹茶, 抽出レシピ比較, 器具ガイド) 론칭 포스트 발행 — 로드맵은 6-2 참조
