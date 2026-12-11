@@ -1,0 +1,72 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CATEGORIES } from '@/config/site';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const { title, description, category, drinkType, ratioBadge, image, imageAlt, pubDate } =
+  post.data;
+
+const categoryMeta = CATEGORIES[category];
+const isTea = drinkType === 'tea';
+const formattedDate = pubDate.toLocaleDateString('ja-JP', {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+---
+
+<article class="bg-surface border border-border rounded-sm p-4 sm:p-5 hover:border-espresso/40 transition-colors">
+  <a href={`/posts/${post.id}`} class="flex items-start gap-4 sm:gap-5 group">
+    <!-- 左：正方形サムネイル -->
+    <div class="w-24 h-24 sm:w-32 sm:h-32 shrink-0 overflow-hidden bg-washi border border-border rounded-sm">
+      <img
+        src={image}
+        alt={imageAlt}
+        width="256"
+        height="256"
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+      />
+    </div>
+
+    <!-- 右：カテゴリータグ・タイトル・抽出比率ピル・抜粋 -->
+    <div class="flex-1 min-w-0">
+      <div class="flex flex-wrap items-center gap-2 mb-2">
+        <span
+          class:list={[
+            'inline-block text-[11px] font-medium px-2 py-0.5 rounded-sm tracking-wide',
+            isTea
+              ? 'bg-matcha/10 text-matcha border border-matcha/30'
+              : 'bg-roast/10 text-roast border border-roast/30',
+          ]}
+        >
+          {categoryMeta.label}
+        </span>
+
+        <span class="inline-block text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-washi text-espresso border border-border">
+          {ratioBadge}
+        </span>
+      </div>
+
+      <h2 class="font-serif text-base sm:text-lg font-bold text-espresso leading-snug group-hover:text-roast transition-colors line-clamp-2">
+        {title}
+      </h2>
+
+      <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed line-clamp-2">
+        {description}
+      </p>
+
+      <time
+        datetime={pubDate.toISOString()}
+        class="block mt-2.5 text-[11px] text-muted"
+      >
+        {formattedDate}
+      </time>
+    </div>
+  </a>
+</article>

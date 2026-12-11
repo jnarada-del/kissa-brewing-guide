@@ -1,0 +1,120 @@
+---
+import { NAV_ITEMS, SITE } from '@/config/site';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="bg-washi pt-8 pb-4">
+  <div class="max-w-magazine mx-auto px-4 sm:px-6">
+    <!-- 中央エディトリアルロゴ -->
+    <div class="relative flex items-center justify-center pb-6">
+      <a href="/" class="text-center group block px-12 sm:px-0">
+        <span class="block font-serif text-2xl sm:text-3xl font-bold tracking-wider text-espresso group-hover:text-roast transition-colors">
+          {SITE.title}
+        </span>
+        <span class="block mt-1.5 text-xs sm:text-sm text-muted tracking-widest">
+          {SITE.subtitle}
+        </span>
+      </a>
+
+      <!-- モバイルメニューボタン（44x44px タップターゲット） -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label="メニューを開く"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        class="md:hidden absolute right-0 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center border border-border bg-surface text-espresso rounded-sm hover:border-espresso transition-colors"
+      >
+        <svg
+          class="w-5 h-5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            d="M4 7h16M4 12h16M4 17h16"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 細い水平ディバイダー -->
+    <div class="border-t border-border"></div>
+
+    <!-- デスクトップ用 中央カテゴリーナビゲーション -->
+    <nav aria-label="メインナビゲーション" class="hidden md:flex items-center justify-center gap-6 lg:gap-9 pt-4">
+      {
+        NAV_ITEMS.map((item) => {
+          const isActive =
+            currentPath === item.href || currentPath.startsWith(`${item.href}/`);
+          return (
+            <a
+              href={item.href}
+              class:list={[
+                'text-sm tracking-wide py-2 px-1 transition-colors border-b-2',
+                isActive
+                  ? 'text-espresso font-bold border-roast'
+                  : 'text-muted hover:text-espresso border-transparent',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <!-- モバイル用ナビゲーション（44px以上のタップ領域を確保） -->
+    <nav
+      id="mobile-nav"
+      aria-label="モバイルナビゲーション"
+      class="hidden md:hidden pt-3 pb-2 border-b border-border"
+    >
+      <ul class="flex flex-col divide-y divide-border">
+        {
+          NAV_ITEMS.map((item) => {
+            const isActive =
+              currentPath === item.href || currentPath.startsWith(`${item.href}/`);
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  class:list={[
+                    'flex items-center min-h-[44px] px-2 text-sm tracking-wide transition-colors',
+                    isActive
+                      ? 'text-espresso font-bold bg-surface'
+                      : 'text-ink hover:text-roast',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  if (toggleBtn && mobileNav) {
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+      toggleBtn.setAttribute(
+        'aria-label',
+        isExpanded ? 'メニューを開く' : 'メニューを閉じる'
+      );
+      mobileNav.classList.toggle('hidden');
+    });
+  }
+</script>

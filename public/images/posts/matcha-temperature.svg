@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="日本茶・抹茶の湯温と抽出イメージ">
+  <rect width="800" height="800" fill="#F7F4EF"/>
+  <rect x="32" y="32" width="736" height="736" fill="none" stroke="#E5DFD5" stroke-width="2"/>
+  <g transform="translate(400, 410)">
+    <!-- 抹茶碗 -->
+    <path d="M-150,-55 L150,-55 C148,75 110,135 0,140 C-110,135 -148,75 -150,-55 Z" fill="#FFFFFF" stroke="#3B2820" stroke-width="4"/>
+    <!-- 高台 -->
+    <rect x="-55" y="138" width="110" height="22" rx="3" fill="#FFFFFF" stroke="#3B2820" stroke-width="4"/>
+    <!-- 抹茶の液面 -->
+    <ellipse cx="0" cy="-55" rx="146" ry="26" fill="#5A7247"/>
+    <ellipse cx="0" cy="-55" rx="126" ry="18" fill="#6F8A59"/>
+    <!-- 茶筅のイメージライン -->
+    <path d="M-24,-195 L24,-195 L32,-90 C32,-70 -32,-70 -32,-90 Z" fill="none" stroke="#B87333" stroke-width="3"/>
+    <line x1="0" y1="-235" x2="0" y2="-195" stroke="#3B2820" stroke-width="8" stroke-linecap="round"/>
+    <line x1="-12" y1="-195" x2="-16" y2="-85" stroke="#B87333" stroke-width="2"/>
+    <line x1="12" y1="-195" x2="16" y2="-85" stroke="#B87333" stroke-width="2"/>
+    <line x1="0" y1="-195" x2="0" y2="-82" stroke="#B87333" stroke-width="2"/>
+    <!-- 穏やかな湯気 -->
+    <path d="M-85,-110 Q-100,-145 -80,-175" fill="none" stroke="#5A7247" stroke-width="3" stroke-linecap="round"/>
+    <path d="M85,-110 Q100,-145 80,-175" fill="none" stroke="#5A7247" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="400" y="715" text-anchor="middle" font-family="serif" font-size="26" font-weight="700" fill="#3B2820" letter-spacing="4">70°C — 80°C UMAMI</text>
+</svg>

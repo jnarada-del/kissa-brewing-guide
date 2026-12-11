@@ -1,0 +1,108 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+---
+
+<BaseLayout
+  title="お問い合わせ"
+  description={`${SITE.title}への記事内容に関するご質問、抽出レシピのリクエスト、お仕事のご相談はこちらからお送りください。`}
+>
+  <article class="max-w-article mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8">
+    <header class="mb-8 pb-6 border-b border-border">
+      <span class="text-xs tracking-widest text-muted uppercase">Contact</span>
+      <h1 class="mt-1 font-serif text-2xl sm:text-3xl font-bold text-espresso">
+        お問い合わせ
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+        記事の内容に関するご質問、取り上げてほしい抽出レシピのリクエスト、掲載内容の修正依頼などは下記フォームよりお送りください。通常2〜3営業日以内にご返信いたします。
+      </p>
+    </header>
+
+    <!-- Formspree / Web3Forms 対応フォーム -->
+    <form
+      action={SITE.formAction}
+      method="POST"
+      class="bg-surface border border-border rounded-sm p-6 sm:p-8 space-y-6"
+    >
+      <!-- Web3Forms を使用する場合は access_key 用の hidden input を追加してください -->
+      <!-- <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" /> -->
+
+      <div>
+        <label for="name" class="block text-sm font-bold text-espresso mb-2">
+          お名前 <span class="text-roast text-xs font-normal">（必須）</span>
+        </label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          required
+          autocomplete="name"
+          placeholder="山田 太郎"
+          class="w-full px-4 py-3 text-base bg-washi border border-border rounded-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-roast"
+        />
+      </div>
+
+      <div>
+        <label for="email" class="block text-sm font-bold text-espresso mb-2">
+          メールアドレス <span class="text-roast text-xs font-normal">（必須）</span>
+        </label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder="example@domain.com"
+          class="w-full px-4 py-3 text-base bg-washi border border-border rounded-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-roast"
+        />
+      </div>
+
+      <div>
+        <label for="subject" class="block text-sm font-bold text-espresso mb-2">
+          お問い合わせ種別
+        </label>
+        <select
+          id="subject"
+          name="subject"
+          class="w-full px-4 py-3 text-base bg-washi border border-border rounded-sm text-ink focus:outline-none focus:border-roast"
+        >
+          <option value="recipe">抽出レシピ・記事内容について</option>
+          <option value="request">検証・記事のリクエスト</option>
+          <option value="business">取材・執筆・掲載のご相談</option>
+          <option value="other">その他</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="message" class="block text-sm font-bold text-espresso mb-2">
+          お問い合わせ内容 <span class="text-roast text-xs font-normal">（必須）</span>
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          rows="6"
+          required
+          placeholder="ご質問やメッセージをご記入ください。"
+          class="w-full px-4 py-3 text-base bg-washi border border-border rounded-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-roast resize-y"
+        ></textarea>
+      </div>
+
+      <p class="text-xs text-muted leading-relaxed">
+        ご入力いただいた個人情報は、お問い合わせへの回答のみに使用し、当サイトの<a
+          href="/privacy-policy"
+          class="text-roast underline underline-offset-2 hover:text-espresso"
+          >プライバシーポリシー</a
+        >に基づき適切に管理いたします。
+      </p>
+
+      <div>
+        <button
+          type="submit"
+          class="w-full sm:w-auto min-h-[44px] px-8 py-3 bg-espresso text-washi font-serif font-bold text-sm tracking-wider rounded-sm hover:bg-roast transition-colors"
+        >
+          送信する
+        </button>
+      </div>
+    </form>
+  </article>
+</BaseLayout>

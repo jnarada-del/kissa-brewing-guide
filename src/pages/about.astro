@@ -1,0 +1,77 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+---
+
+<BaseLayout
+  title="運営者情報・サイトのコンセプト"
+  description={`${SITE.title}の運営方針、抽出データの検証基準、および運営者情報についてご案内します。`}
+>
+  <article class="max-w-article mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8">
+    <header class="mb-8 pb-6 border-b border-border">
+      <span class="text-xs tracking-widest text-muted uppercase">About</span>
+      <h1 class="mt-1 font-serif text-2xl sm:text-3xl font-bold text-espresso">
+        運営者情報・サイトのコンセプト
+      </h1>
+    </header>
+
+    <div class="prose-kissa">
+      <p>
+        <strong>{SITE.title}（きっさひりつちょう）</strong>は、ご自宅でのコーヒーや日本茶・抹茶の時間を、もっと穏やかで安定した味わいにするための「抽出比率・湯温・抽出時間」専門ガイドサイトです。
+      </p>
+
+      <h2>サイトのコンセプト</h2>
+      <p>
+        「昨日は美味しく淹れられたのに、今日は渋い・薄い」というおうち喫茶の悩みは、多くの場合、<strong>豆や茶葉と湯量の比率</strong>、<strong>お湯の温度</strong>、<strong>抽出時間</strong>の3つの数値が曖昧なことから生まれます。
+      </p>
+      <p>
+        当サイトでは、感覚や経験だけに頼らず、家庭用キッチンスケールと温度計があれば誰でも再現できる基準値を比較表とレシピスペックで整理してお届けしています。
+      </p>
+
+      <h2>記事作成と検証のポリシー</h2>
+      <ul>
+        <li>
+          <strong>数値の明記：</strong> すべてのレシピ記事において、豆・茶葉の重量（g）、湯量（ml）、湯温（℃）、抽出時間を明確に記載します。
+        </li>
+        <li>
+          <strong>比較による可視化：</strong> 1:14〜1:16の比率違いや、70℃〜90℃の温度帯の違いなど、味の輪郭がどう変化するかを比較表で整理します。
+        </li>
+        <li>
+          <strong>道具を選ばない再現性：</strong> 特別な業務用機材ではなく、一般的な家庭で揃えられるドリッパーや急須、茶筅を前提としています。
+        </li>
+      </ul>
+
+      <h2>運営者情報</h2>
+      <div class="table-scroll-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>サイト名</td>
+              <td>{SITE.title}（{SITE.subtitle}）</td>
+            </tr>
+            <tr>
+              <td>運営者</td>
+              <td>{SITE.author}</td>
+            </tr>
+            <tr>
+              <td>サイトURL</td>
+              <td>{SITE.url}</td>
+            </tr>
+            <tr>
+              <td>お問い合わせ</td>
+              <td>
+                <a href="/contact">お問い合わせフォーム</a>よりご連絡ください。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

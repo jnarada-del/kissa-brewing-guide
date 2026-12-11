@@ -1,0 +1,61 @@
+---
+interface Props {
+  beansOrLeaves: string;
+  waterAmount: string;
+  temperature: string;
+  brewTime: string;
+  drinkType: 'coffee' | 'tea';
+}
+
+const { beansOrLeaves, waterAmount, temperature, brewTime, drinkType } = Astro.props;
+const isTea = drinkType === 'tea';
+---
+
+<section
+  aria-label="抽出レシピの基本スペック"
+  class="my-8 bg-surface border border-border rounded-sm overflow-hidden"
+>
+  <div
+    class:list={[
+      'px-4 py-2.5 border-b border-border flex items-center justify-between',
+      isTea ? 'bg-matcha/10' : 'bg-roast/10',
+    ]}
+  >
+    <span class="font-serif text-sm font-bold text-espresso tracking-wide">
+      基本の抽出スペック（レシピ目安）
+    </span>
+    <span
+      class:list={[
+        'text-[11px] font-bold px-2 py-0.5 rounded-sm',
+        isTea ? 'text-matcha bg-surface border border-matcha/30' : 'text-roast bg-surface border border-roast/30',
+      ]}
+    >
+      {isTea ? '日本茶・抹茶' : '珈琲'}
+    </span>
+  </div>
+
+  <!-- 4列グリッド（モバイル2x2） -->
+  <dl class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border">
+    <div class="p-4 border-r sm:border-r-0 border-border">
+      <dt class="text-[11px] text-muted font-medium tracking-wider mb-1">
+        {isTea ? '茶葉・抹茶の量' : '珈琲豆の量'}
+      </dt>
+      <dd class="text-sm font-bold text-espresso leading-snug">{beansOrLeaves}</dd>
+    </div>
+
+    <div class="p-4">
+      <dt class="text-[11px] text-muted font-medium tracking-wider mb-1">湯量</dt>
+      <dd class="text-sm font-bold text-espresso leading-snug">{waterAmount}</dd>
+    </div>
+
+    <div class="p-4 border-r sm:border-r-0 border-border">
+      <dt class="text-[11px] text-muted font-medium tracking-wider mb-1">湯温</dt>
+      <dd class="text-sm font-bold text-espresso leading-snug">{temperature}</dd>
+    </div>
+
+    <div class="p-4">
+      <dt class="text-[11px] text-muted font-medium tracking-wider mb-1">抽出時間</dt>
+      <dd class="text-sm font-bold text-espresso leading-snug">{brewTime}</dd>
+    </div>
+  </dl>
+</section>

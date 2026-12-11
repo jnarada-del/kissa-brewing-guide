@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kissa-ratio.pages.dev/sitemap-index.xml

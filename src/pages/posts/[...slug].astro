@@ -1,0 +1,179 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrewingSpecCard from '@/components/BrewingSpecCard.astro';
+import TableOfContents from '@/components/TableOfContents.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import StructuredData from '@/components/StructuredData.astro';
+import { CATEGORIES, SITE } from '@/config/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  category,
+  drinkType,
+  ratioBadge,
+  image,
+  imageAlt,
+  beansOrLeaves,
+  waterAmount,
+  temperature,
+  brewTime,
+  faqs,
+} = post.data;
+
+const categoryMeta = CATEGORIES[category];
+const isTea = drinkType === 'tea';
+const canonicalURL = new URL(`/posts/${post.id}/`, SITE.url).toString();
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('ja-JP', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalURL={canonicalURL}
+  ogImage={image}
+  ogType="article"
+  publishedTime={pubDate.toISOString()}
+  modifiedTime={(updatedDate ?? pubDate).toISOString()}
+>
+  <StructuredData
+    slot="head"
+    title={title}
+    description={description}
+    url={canonicalURL}
+    image={image}
+    pubDate={pubDate}
+    updatedDate={updatedDate}
+    faqs={faqs}
+  />
+
+  <article class="max-w-article mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8">
+    <!-- パンくずリスト -->
+    <nav aria-label="パンくずリスト" class="text-xs text-muted mb-5 flex flex-wrap items-center gap-2">
+      <a href="/" class="hover:text-espresso transition-colors">ホーム</a>
+      <span aria-hidden="true">/</span>
+      <a href={`/category/${category}`} class="hover:text-espresso transition-colors">
+        {categoryMeta.label}
+      </a>
+    </nav>
+
+    <!-- 記事ヘッダー -->
+    <header class="mb-6">
+      <div class="flex flex-wrap items-center gap-2.5 mb-3">
+        <a
+          href={`/category/${category}`}
+          class:list={[
+            'inline-block text-xs font-medium px-2.5 py-0.5 rounded-sm transition-opacity hover:opacity-80',
+            isTea
+              ? 'bg-matcha/10 text-matcha border border-matcha/30'
+              : 'bg-roast/10 text-roast border border-roast/30',
+          ]}
+        >
+          {categoryMeta.label}
+        </a>
+        <span class="inline-block text-xs font-medium px-3 py-0.5 rounded-full bg-surface text-espresso border border-border">
+          {ratioBadge}
+        </span>
+      </div>
+
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-snug">
+        {title}
+      </h1>
+
+      <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+        <time datetime={pubDate.toISOString()}>公開：{formatDate(pubDate)}</time>
+        {
+          updatedDate && (
+            <time datetime={updatedDate.toISOString()}>
+              更新：{formatDate(updatedDate)}
+            </time>
+          )
+        }
+      </div>
+
+      <p class="mt-5 text-base text-ink leading-relaxed bg-surface border border-border rounded-sm p-4 sm:p-5">
+        {description}
+      </p>
+    </header>
+
+    <!-- アイキャッチ画像 -->
+    <figure class="mb-8">
+      <div class="overflow-hidden rounded-sm border border-border bg-surface">
+        <img
+          src={image}
+          alt={imageAlt}
+          width="700"
+          height="420"
+          loading="eager"
+          decoding="async"
+          class="w-full h-auto object-cover"
+        />
+      </div>
+    </figure>
+
+    <!-- 抽出スペックカード（4列 / モバイル2x2） -->
+    <BrewingSpecCard
+      beansOrLeaves={beansOrLeaves}
+      waterAmount={waterAmount}
+      temperature={temperature}
+      brewTime={brewTime}
+      drinkType={drinkType}
+    />
+
+    <!-- AdSense スロット（レシピ後） -->
+    <AdSlot position="after-recipe" />
+
+    <!-- 折りたたみ式目次（イントロ直後） -->
+    <TableOfContents headings={headings} />
+
+    <!-- 本文 -->
+    <div class="prose-kissa mt-8">
+      <Content />
+    </div>
+
+    <!-- AdSense スロット（記事内） -->
+    <AdSlot position="in-article" />
+
+    <!-- FAQ セクション（GEO / JSON-LD 連動） -->
+    {
+      faqs.length > 0 && (
+        <section aria-label="よくある質問" class="mt-12 pt-8 border-t border-border">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso mb-5">
+            よくある質問（FAQ）
+          </h2>
+          <div class="space-y-4">
+            {faqs.map((faq) => (
+              <div class="bg-surface border border-border rounded-sm p-4 sm:p-5">
+                <h3 class="font-serif text-base font-bold text-espresso mb-2">
+                  Q. {faq.question}
+                </h3>
+                <p class="text-sm sm:text-base text-ink leading-relaxed m-0">
+                  A. {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>
