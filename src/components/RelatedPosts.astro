@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+}
+
+const { posts } = Astro.props;
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('ja-JP', {
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+  });
+---
+
+{
+  posts.length > 0 && (
+    <section aria-label="関連記事" class="mt-12 pt-8 border-t border-border">
+      <h2 class="text-[14px] font-sans font-bold tracking-[0.12em] text-espresso mb-5">
+        関連記事
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {posts.map((item) => (
+          <a
+            href={`/posts/${item.id}/`}
+            class="flex gap-3 p-3 bg-surface border border-border rounded-sm hover:border-espresso/40 transition-colors group"
+          >
+            <img
+              src={item.data.image}
+              alt={item.data.imageAlt}
+              width="88"
+              height="88"
+              loading="lazy"
+              decoding="async"
+              class="w-[88px] h-[88px] shrink-0 rounded-sm object-cover border border-border"
+            />
+            <div class="min-w-0 flex flex-col justify-between">
+              <h3 class="font-serif text-[15px] font-bold text-espresso leading-snug line-clamp-2 group-hover:text-roastInk transition-colors">
+                {item.data.title}
+              </h3>
+              <time
+                datetime={item.data.pubDate.toISOString()}
+                class="text-[12px] text-muted tabular-nums mt-1.5"
+              >
+                {formatDate(item.data.pubDate)}
+              </time>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}

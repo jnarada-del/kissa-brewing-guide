@@ -22,6 +22,21 @@ const posts = defineCollection({
     waterAmount: z.string().min(1),
     temperature: z.string().min(1),
     brewTime: z.string().min(1),
+    steps: z
+      .array(
+        z.object({
+          time: z.string(),
+          water: z.number(),
+          total: z.number().optional(),
+          title: z.string(),
+          note: z.string().optional(),
+        })
+      )
+      .optional()
+      .default([]),
+    totalWater: z.number().optional(),
+    totalTime: z.string().optional(),
+    tools: z.array(z.string()).optional().default([]),
     faqs: z
       .array(
         z.object({

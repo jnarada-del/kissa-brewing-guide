@@ -1,0 +1,262 @@
+---
+interface BrewStep {
+  time: string;
+  water: number;
+  total?: number;
+  title: string;
+  note?: string;
+}
+
+interface Props {
+  steps?: BrewStep[];
+  totalWater?: number;
+  totalTime?: string;
+  tools?: string[];
+}
+
+const { steps = [], totalWater, totalTime, tools = [] } = Astro.props;
+
+const hasSteps = steps.length > 0;
+const computedTotalWater =
+  totalWater ?? steps.reduce((sum, step) => sum + step.water, 0);
+
+const barPalette = ['#C68A4E', '#B87333', '#8C5622', '#3B2820'];
+
+const parseDurationToSeconds = (raw?: string): number => {
+  if (!raw) return 0;
+  const minSec = raw.match(/(\d+)\s*分\s*(\d+)?\s*秒?/);
+  if (minSec) {
+    return Number(minSec[1]) * 60 + Number(minSec[2] ?? 0);
+  }
+  const secOnly = raw.match(/(\d+)\s*秒/);
+  if (secOnly) return Number(secOnly[1]);
+  const colon = raw.match(/(\d+):(\d{1,2})/);
+  if (colon) return Number(colon[1]) * 60 + Number(colon[2]);
+  return 0;
+};
+
+const formatTimer = (seconds: number): string => {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return `${m}:${String(s).padStart(2, '0')}`;
+};
+
+const totalSeconds = parseDurationToSeconds(totalTime);
+---
+
+{
+  hasSteps && (
+    <section
+      aria-label="抽出ステップ"
+      class="my-10 bg-surface border border-border rounded-sm"
+    >
+      <!-- ヘッダー -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-border">
+        <span class="text-[12px] tracking-[0.14em] text-muted font-medium">
+          抽出ステップ
+        </span>
+
+        <div class="flex flex-wrap items-center gap-3">
+          {(totalTime || totalWater) && (
+            <span class="text-[12px] tabular-nums text-espresso">
+              合計 {totalTime ?? ''}
+              {totalTime && totalWater ? ' / ' : ''}
+              {totalWater ? `湯 ${totalWater}ml` : ''}
+            </span>
+          )}
+
+          {totalTime && totalSeconds > 0 && (
+            <button
+              id="brew-timer"
+              type="button"
+              data-total-seconds={totalSeconds}
+              class="h-9 min-h-[36px] border border-espresso px-3 text-[13px] font-medium text-espresso bg-surface hover:bg-washi transition-colors rounded-sm tabular-nums disabled:opacity-60 disabled:cursor-default"
+            >
+              タイマー開始 {formatTimer(totalSeconds)}
+            </button>
+          )}
+        </div>
+      </div>
+
+      <!-- 用意するもの -->
+      {tools.length > 0 && (
+        <div class="px-5 pt-4 pb-3 border-b border-border">
+          <div class="text-[12px] text-muted tracking-[0.12em] mb-2.5">
+            用意するもの
+          </div>
+          <ul class="flex flex-wrap gap-2">
+            {tools.map((tool) => (
+              <li class="inline-flex items-center gap-2 px-2.5 py-1 border border-border rounded-full text-[13px] text-ink bg-washi/40">
+                <svg
+                  class="w-3.5 h-3.5 text-roastInk shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>{tool}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <!-- 湯量配分バー -->
+      {computedTotalWater > 0 && (
+        <div class="px-5 pt-5 pb-2">
+          <div
+            class="flex h-2 w-full overflow-hidden rounded-full gap-px bg-surface"
+            role="img"
+            aria-label="各ステップの湯量配分"
+          >
+            {steps.map((step, index) => {
+              const pct = (step.water / computedTotalWater) * 100;
+              const bg = barPalette[index % barPalette.length];
+              return (
+                <div
+                  style={`width: ${pct}%; background-color: ${bg};`}
+                  class="h-full"
+                />
+              );
+            })}
+          </div>
+          <div class="flex w-full gap-px mt-1.5">
+            {steps.map((step) => {
+              const pct = (step.water / computedTotalWater) * 100;
+              return (
+                <div
+                  style={`width: ${pct}%;`}
+                  class="text-[12px] text-muted tabular-nums truncate"
+                >
+                  {step.water}ml
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      <!-- ステップリスト -->
+      <ol id="brew-steps-list" class="relative px-5 py-2">
+        <div
+          aria-hidden="true"
+          class="hidden sm:block absolute left-[103px] top-7 bottom-7 w-px bg-border"
+        />
+        {steps.map((step) => (
+          <li
+            data-step-time={step.time}
+            class="relative grid grid-cols-1 sm:grid-cols-[72px_1fr] gap-y-2 sm:gap-x-4 py-5 border-b border-border last:border-b-0 transition-colors"
+          >
+            <!-- ドット -->
+            <span
+              aria-hidden="true"
+              class="hidden sm:block absolute left-[79px] top-[26px] w-2 h-2 rounded-full bg-roast"
+            />
+
+            <!-- 左：時間と注湯量 -->
+            <div class="flex sm:block items-baseline gap-3">
+              <div class="font-mono text-[13px] tabular-nums text-espresso font-medium">
+                {step.time}
+              </div>
+              <div class="text-[12px] text-muted tabular-nums sm:mt-0.5">
+                {step.water}ml
+              </div>
+            </div>
+
+            <!-- 右：タイトル・累計・補足 -->
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h3 class="text-[15px] font-bold text-espresso leading-snug">
+                  {step.title}
+                </h3>
+                {typeof step.total === 'number' && (
+                  <span class="text-[12px] text-ink border border-border rounded-full px-2 py-0.5 tabular-nums shrink-0 bg-washi/60">
+                    累計 {step.total}ml
+                  </span>
+                )}
+              </div>
+              {step.note && (
+                <p class="mt-1.5 text-[14px] leading-[1.8] text-muted">
+                  {step.note}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+<script>
+  const timerBtn = document.getElementById('brew-timer') as HTMLButtonElement | null;
+  const stepsList = document.getElementById('brew-steps-list');
+
+  if (timerBtn && stepsList) {
+    const totalSeconds = Number(timerBtn.dataset.totalSeconds || '0');
+    const stepItems = Array.from(stepsList.querySelectorAll<HTMLLIElement>('li[data-step-time]'));
+
+    const toSec = (token: string): number => {
+      const m = token.trim().match(/^(\d+):(\d{1,2})$/);
+      if (!m) return 0;
+      return Number(m[1]) * 60 + Number(m[2]);
+    };
+
+    const ranges = stepItems.map((el, idx) => {
+      const raw = el.dataset.stepTime || '';
+      const parts = raw.split(/[〜~\-–]/);
+      const start = toSec(parts[0] || '0:00');
+      const end = parts[1] ? toSec(parts[1]) : idx === stepItems.length - 1 ? totalSeconds : start + 30;
+      return { el, start, end };
+    });
+
+    const formatClock = (sec: number) => {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${String(s).padStart(2, '0')}`;
+    };
+
+    let intervalId: number | null = null;
+    let remaining = totalSeconds;
+
+    const updateHighlight = (elapsed: number) => {
+      ranges.forEach(({ el, start, end }) => {
+        const isCurrent = elapsed >= start && elapsed < end;
+        if (isCurrent) {
+          el.classList.add('bg-washi', 'border-l-2', 'border-l-roast', 'pl-3', '-ml-3');
+        } else {
+          el.classList.remove('bg-washi', 'border-l-2', 'border-l-roast', 'pl-3', '-ml-3');
+        }
+      });
+    };
+
+    timerBtn.addEventListener('click', () => {
+      if (intervalId !== null || remaining <= 0) return;
+
+      timerBtn.textContent = formatClock(remaining);
+      updateHighlight(0);
+
+      intervalId = window.setInterval(() => {
+        remaining -= 1;
+        const elapsed = totalSeconds - remaining;
+
+        if (remaining <= 0) {
+          if (intervalId !== null) window.clearInterval(intervalId);
+          intervalId = null;
+          timerBtn.textContent = '抽出完了';
+          timerBtn.disabled = true;
+          updateHighlight(-1);
+          return;
+        }
+
+        timerBtn.textContent = formatClock(remaining);
+        updateHighlight(elapsed);
+      }, 1000);
+    });
+  }
+</script>

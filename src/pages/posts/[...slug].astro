@@ -2,20 +2,38 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BrewingSpecCard from '@/components/BrewingSpecCard.astro';
+import BrewSteps from '@/components/BrewSteps.astro';
 import TableOfContents from '@/components/TableOfContents.astro';
+import RelatedPosts from '@/components/RelatedPosts.astro';
 import AdSlot from '@/components/AdSlot.astro';
 import StructuredData from '@/components/StructuredData.astro';
 import { CATEGORIES, SITE } from '@/config/site';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('posts', ({ data }) => !data.draft);
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+  const allPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+
+  return allPosts.map((post, index) => {
+    const sameCategory = allPosts.filter(
+      (p) => p.id !== post.id && p.data.category === post.data.category
+    );
+    const otherCategory = allPosts.filter(
+      (p) => p.id !== post.id && p.data.category !== post.data.category
+    );
+    const relatedPosts = [...sameCategory, ...otherCategory].slice(0, 3);
+
+    const prevPost = index < allPosts.length - 1 ? allPosts[index + 1] : null;
+    const nextPost = index > 0 ? allPosts[index - 1] : null;
+
+    return {
+      params: { slug: post.id },
+      props: { post, relatedPosts, prevPost, nextPost },
+    };
+  });
 }
 
-const { post } = Astro.props;
+const { post, relatedPosts, prevPost, nextPost } = Astro.props;
 const { Content, headings } = await render(post);
 const {
   title,
@@ -31,12 +49,20 @@ const {
   waterAmount,
   temperature,
   brewTime,
+  steps,
+  totalWater,
+  totalTime,
+  tools,
   faqs,
 } = post.data;
 
 const categoryMeta = CATEGORIES[category];
 const isTea = drinkType === 'tea';
 const canonicalURL = new URL(`/posts/${post.id}/`, SITE.url).toString();
+const heroRatio = ratioBadge.split('/')[0]?.trim();
+
+const charCount = (post.body ?? '').replace(/\s+/g, '').length;
+const readingMinutes = Math.max(1, Math.ceil(charCount / 500));
 
 const formatDate = (date: Date) =>
   date.toLocaleDateString('ja-JP', {
@@ -68,114 +94,241 @@ const formatDate = (date: Date) =>
     faqs={faqs}
   />
 
-  <article class="max-w-article mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8">
+  <article class="max-w-magazine mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-12">
     <!-- パンくずリスト -->
-    <nav aria-label="パンくずリスト" class="text-xs text-muted mb-5 flex flex-wrap items-center gap-2">
+    <nav
+      aria-label="パンくずリスト"
+      class="text-[12px] text-muted mb-5 flex flex-wrap items-center gap-2"
+    >
       <a href="/" class="hover:text-espresso transition-colors">ホーム</a>
-      <span aria-hidden="true">/</span>
+      <span aria-hidden="true" class="opacity-50">/</span>
       <a href={`/category/${category}`} class="hover:text-espresso transition-colors">
         {categoryMeta.label}
       </a>
     </nav>
 
-    <!-- 記事ヘッダー -->
-    <header class="mb-6">
-      <div class="flex flex-wrap items-center gap-2.5 mb-3">
-        <a
-          href={`/category/${category}`}
-          class:list={[
-            'inline-block text-xs font-medium px-2.5 py-0.5 rounded-sm transition-opacity hover:opacity-80',
-            isTea
-              ? 'bg-matcha/10 text-matcha border border-matcha/30'
-              : 'bg-roast/10 text-roast border border-roast/30',
-          ]}
-        >
-          {categoryMeta.label}
-        </a>
-        <span class="inline-block text-xs font-medium px-3 py-0.5 rounded-full bg-surface text-espresso border border-border">
-          {ratioBadge}
-        </span>
-      </div>
+    <!-- ヒーローグリッド -->
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12 items-start pb-8 border-b border-border">
+      <!-- ① テキストブロック -->
+      <header class="lg:col-start-1 lg:row-start-1">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <a
+            href={`/category/${category}`}
+            class:list={[
+              'inline-block text-[12px] font-medium px-2.5 py-1 rounded-sm transition-opacity hover:opacity-80',
+              isTea
+                ? 'bg-matcha/10 text-matcha border border-matcha/30'
+                : 'bg-roast/10 text-roastInk border border-roast/30',
+            ]}
+          >
+            {categoryMeta.label}
+          </a>
+          {
+            updatedDate && (
+              <span class="inline-block text-[12px] px-2.5 py-1 rounded-sm bg-surface border border-border text-muted tabular-nums">
+                更新：{formatDate(updatedDate)}
+              </span>
+            )
+          }
+        </div>
 
-      <h1 class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-snug">
-        {title}
-      </h1>
+        <h1 class="font-serif font-bold leading-[1.28] tracking-[0.01em] text-espresso text-[clamp(1.75rem,3.6vw,2.5rem)]">
+          {title}
+        </h1>
 
-      <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
-        <time datetime={pubDate.toISOString()}>公開：{formatDate(pubDate)}</time>
-        {
-          updatedDate && (
-            <time datetime={updatedDate.toISOString()}>
-              更新：{formatDate(updatedDate)}
-            </time>
-          )
-        }
-      </div>
+        <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-muted tabular-nums">
+          <time datetime={pubDate.toISOString()}>公開：{formatDate(pubDate)}</time>
+          {
+            updatedDate && (
+              <>
+                <span aria-hidden="true">・</span>
+                <time datetime={updatedDate.toISOString()}>
+                  更新：{formatDate(updatedDate)}
+                </time>
+              </>
+            )
+          }
+          <span aria-hidden="true">・</span>
+          <span>読了 約{readingMinutes}分</span>
+        </div>
 
-      <p class="mt-5 text-base text-ink leading-relaxed bg-surface border border-border rounded-sm p-4 sm:p-5">
-        {description}
-      </p>
-    </header>
+        <p class="mt-5 text-[1.0625rem] leading-[1.85] text-espresso max-w-[38em]">
+          {description}
+        </p>
+      </header>
 
-    <!-- アイキャッチ画像 -->
-    <figure class="mb-8">
-      <div class="overflow-hidden rounded-sm border border-border bg-surface">
-        <img
-          src={image}
-          alt={imageAlt}
-          width="700"
-          height="700"
-          loading="eager"
-          decoding="async"
-          class="w-full h-auto object-cover"
+      <!-- ② スペックストリップ -->
+      <div class="lg:col-start-1 lg:row-start-2">
+        <BrewingSpecCard
+          beansOrLeaves={beansOrLeaves}
+          waterAmount={waterAmount}
+          temperature={temperature}
+          brewTime={brewTime}
+          drinkType={drinkType}
+          ratio={heroRatio}
         />
+        <AdSlot position="after-recipe" />
       </div>
-    </figure>
 
-    <!-- 抽出スペックカード（4列 / モバイル2x2） -->
-    <BrewingSpecCard
-      beansOrLeaves={beansOrLeaves}
-      waterAmount={waterAmount}
-      temperature={temperature}
-      brewTime={brewTime}
-      drinkType={drinkType}
-    />
-
-    <!-- AdSense スロット（レシピ後） -->
-    <AdSlot position="after-recipe" />
-
-    <!-- 折りたたみ式目次（イントロ直後） -->
-    <TableOfContents headings={headings} />
-
-    <!-- 本文 -->
-    <div class="prose-kissa mt-8">
-      <Content />
+      <!-- ③ アイキャッチ画像 -->
+      <figure class="lg:col-start-2 lg:row-start-1 lg:row-span-2">
+        <div class="overflow-hidden rounded-sm border border-border bg-surface">
+          <img
+            src={image}
+            alt={imageAlt}
+            width="720"
+            height="900"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="aspect-[16/10] lg:aspect-[4/5] w-full h-auto object-cover"
+          />
+        </div>
+      </figure>
     </div>
 
-    <!-- AdSense スロット（記事内） -->
-    <AdSlot position="in-article" />
+    <!-- 本文エリア + デスクトップ目次レール -->
+    <div class="mt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_200px] lg:gap-12 lg:items-start">
+      <div class="min-w-0">
+        <!-- モバイル用目次 -->
+        <TableOfContents headings={headings} variant="mobile" />
 
-    <!-- FAQ セクション（GEO / JSON-LD 連動） -->
-    {
-      faqs.length > 0 && (
-        <section aria-label="よくある質問" class="mt-12 pt-8 border-t border-border">
-          <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso mb-5">
-            よくある質問（FAQ）
-          </h2>
-          <div class="space-y-4">
-            {faqs.map((faq) => (
-              <div class="bg-surface border border-border rounded-sm p-4 sm:p-5">
-                <h3 class="font-serif text-base font-bold text-espresso mb-2">
-                  Q. {faq.question}
-                </h3>
-                <p class="text-sm sm:text-base text-ink leading-relaxed m-0">
-                  A. {faq.answer}
-                </p>
+        <!-- 抽出ステップタイムライン（steps がある場合のみ） -->
+        <BrewSteps
+          steps={steps}
+          totalWater={totalWater}
+          totalTime={totalTime}
+          tools={tools}
+        />
+
+        <!-- 本文 -->
+        <div class="prose-kissa">
+          <Content />
+        </div>
+
+        <!-- AdSense スロット（記事内） -->
+        <AdSlot position="in-article" />
+
+        <!-- FAQ アコーディオン（GEO / JSON-LD 連動） -->
+        {
+          faqs.length > 0 && (
+            <section aria-label="よくある質問" class="mt-12 pt-8 border-t border-border">
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso mb-5">
+                よくある質問（FAQ）
+              </h2>
+              <div class="space-y-3">
+                {faqs.map((faq, idx) => (
+                  <details
+                    class="bg-surface border border-border rounded-sm group"
+                    open={idx === 0}
+                  >
+                    <summary class="flex items-center gap-3 px-5 py-4 cursor-pointer select-none list-none hover:bg-washi/40 transition-colors">
+                      <span
+                        aria-hidden="true"
+                        class="w-5 h-5 rounded-full bg-roast/10 text-roastInk text-[12px] font-bold flex items-center justify-center shrink-0"
+                      >
+                        Q
+                      </span>
+                      <span class="flex-1 font-serif text-[15px] font-bold text-espresso leading-snug">
+                        {faq.question}
+                      </span>
+                      <svg
+                        class="w-4 h-4 text-muted shrink-0 group-open:hidden"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 5v14" />
+                        <path d="M5 12h14" />
+                      </svg>
+                      <svg
+                        class="w-4 h-4 text-muted shrink-0 hidden group-open:block"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12h14" />
+                      </svg>
+                    </summary>
+                    <div class="px-5 pb-5 pt-1 text-[15px] leading-[1.85] text-ink border-t border-border/60">
+                      {faq.answer}
+                    </div>
+                  </details>
+                ))}
               </div>
-            ))}
+            </section>
+          )
+        }
+
+        <!-- 関連記事 -->
+        <RelatedPosts posts={relatedPosts} />
+
+        <!-- 前の記事 / 次の記事 -->
+        {
+          (prevPost || nextPost) && (
+            <nav
+              aria-label="前後の記事"
+              class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4"
+            >
+              {prevPost ? (
+                <a
+                  href={`/posts/${prevPost.id}/`}
+                  class="block border border-border bg-surface p-4 rounded-sm hover:border-espresso/40 transition-colors group"
+                >
+                  <span class="block text-[12px] text-muted mb-1">← 前の記事</span>
+                  <span class="block font-serif text-[15px] font-bold text-espresso leading-snug line-clamp-2 group-hover:text-roastInk transition-colors">
+                    {prevPost.data.title}
+                  </span>
+                </a>
+              ) : (
+                <div class="hidden sm:block" />
+              )}
+
+              {nextPost && (
+                <a
+                  href={`/posts/${nextPost.id}/`}
+                  class="block border border-border bg-surface p-4 rounded-sm hover:border-espresso/40 transition-colors group sm:text-right"
+                >
+                  <span class="block text-[12px] text-muted mb-1">次の記事 →</span>
+                  <span class="block font-serif text-[15px] font-bold text-espresso leading-snug line-clamp-2 group-hover:text-roastInk transition-colors">
+                    {nextPost.data.title}
+                  </span>
+                </a>
+              )}
+            </nav>
+          )
+        }
+
+        <!-- 検証ボックス -->
+        <aside
+          aria-label="この記事の検証基準"
+          class="mt-10 bg-washi border border-border rounded-sm p-4"
+        >
+          <div class="text-[12px] font-bold tracking-[0.1em] text-espresso">
+            この記事の基準
           </div>
-        </section>
-      )
-    }
+          <p class="mt-1 text-[13px] text-muted leading-relaxed">
+            家庭用スケール（0.1g）と温度計で再現できる数値のみを掲載しています。
+          </p>
+          <a
+            href="/about"
+            class="inline-block mt-2 text-[13px] text-roastInk underline underline-offset-4 hover:text-espresso"
+          >
+            運営者情報・検証ポリシー →
+          </a>
+        </aside>
+      </div>
+
+      <!-- デスクトップ用目次レール -->
+      <TableOfContents headings={headings} variant="desktop" />
+    </div>
   </article>
 </BaseLayout>
