@@ -4,10 +4,10 @@ description: "玉露が渋くて物足りないのは、煎茶と同じ湯温と
 pubDate: 2026-12-12
 category: "japanese-tea"
 drinkType: "tea"
-ratioBadge: "10g : 80ml / 60℃"
+ratioBadge: "10g:80ml / 60℃"
 image: "/images/posts/gyokuro-brewing-temperature-guide.jpg"
 imageAlt: "木のカウンターに置いた常滑焼の急須と、淡い黄緑の玉露を注いだ小さな青磁の湯呑み2客、白い小皿に盛った針状の茶葉"
-beansOrLeaves: "玉露 茶葉 10g（大さじ2杯）"
+beansOrLeaves: "玉露 10g（大さじ2杯）"
 waterAmount: "お湯 80ml（軟水）"
 temperature: "50〜60℃"
 brewTime: "1分30秒〜2分30秒"
