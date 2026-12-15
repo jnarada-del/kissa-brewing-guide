@@ -6,7 +6,7 @@ category: "japanese-tea"
 drinkType: "tea"
 ratioBadge: "4g:200ml / 80℃"
 image: "/images/posts/sencha-mug-cup-no-kyusu-ratio.jpg"
-imageAlt: "木のテーブルに置いた白いマグカップと、深型のステンレス茶こし、白い小皿に盛った煎茶の茶葉"
+imageAlt: "木のテーブルに置いた白いマグカップと、深型のステンレス茶こし、白い小皿に盛った煎茶の茶葉、窓から差す自然光"
 beansOrLeaves: "4g"
 waterAmount: "200ml"
 temperature: "80℃"
@@ -149,7 +149,7 @@ draft: false
 
 だから、まず30秒で淹れてください。薄ければ10秒ずつ延ばし、渋ければ10秒縮める。伊藤園も、濃いときは10秒短く、薄いときは10秒長くと案内しています。
 
-![湯気の立つマグカップと、隣に置いた温度計。白い湯気が立ち上っている](/images/posts/sencha-mug-cup-no-kyusu-ratio-4.jpg)
+![湯気の立つ白いマグカップ。背景に黒い鉄瓶がぼけて写っている](/images/posts/sencha-mug-cup-no-kyusu-ratio-4.jpg)
 
 80℃前後かどうかは、湯気の量と器の熱さでおおよそ分かります。温度計があれば迷わず使ってください。
 
@@ -159,7 +159,7 @@ draft: false
 
 だから、80℃以下で淹れると、旨みが先に出て渋みは控えめになります。逆に90℃を超えると、渋みと香りが同時に立ちます。上級煎茶を低温で淹れるのは、甘みを残すため。普通煎茶を高温で淹れるのは、香りと適度な渋みを取るためです。
 
-![同じ茶葉から淹れた二つのマグカップ。左は淡い黄緑、右は濃い緑で、色の違いがはっきり出ている](/images/posts/sencha-mug-cup-no-kyusu-ratio-5.jpg)
+![白いマグカップ二つに注いだ煎茶。左は淡い黄緑、右は濃い緑で、色の違いがはっきり出ている](/images/posts/sencha-mug-cup-no-kyusu-ratio-5.jpg)
 
 左が低い湯温で短く浸した場合、右が高い湯温で長く浸した場合の水色の目安。同じ4gでも、ここまで違います。
 
