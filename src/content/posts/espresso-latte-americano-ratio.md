@@ -206,4 +206,5 @@ SCA（スペシャルティコーヒー協会）のバリスタギルドが2017�
 - デロンギ マグニフィカSスマート 取扱説明書（カプチーノ・カフェラテの初期設定） https://dls.delonghigroup.com/files/pdfmanuals/JP-57132C9007.pdf
 - Kurasu「Kurasuオリジナル『Latte Base』の楽しみ方」（2022年9月13日） https://jp.kurasu.kyoto/blogs/kurasu-journal/how-to-enjoy-kurasus-latte-base
 - Kurasu「自宅で作るラテ -ミルクスチーマーの紹介-」（2021年4月19日） https://jp.kurasu.kyoto/blogs/kurasu-journal/milksteamer-howtouse
+- Fábrica Coffee Roasters「Espresso Recipe: 18g In, 36g Out」（最初の一滴8〜12秒の目安） https://fabricacoffeeroasters.com/blogs/brewing/espresso
 - Wikipedia「ロングブラック」 https://ja.wikipedia.org/wiki/ロングブラック
