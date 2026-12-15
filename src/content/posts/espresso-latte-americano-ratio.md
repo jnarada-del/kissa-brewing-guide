@@ -8,9 +8,9 @@ ratioBadge: "1:2 / 93℃"
 image: "/images/posts/espresso-latte-americano-ratio.jpg"
 imageAlt: "木のテーブルに並べたエスプレッソ、カフェラテ、アメリカーノの3杯。白いカップの濃いエスプレッソ、ガラスに層になったラテ、クレマの浮かぶアメリカーノ"
 beansOrLeaves: "豆 18g"
-waterAmount: "抽出 36g"
-temperature: "92〜94℃"
-brewTime: "25〜30秒"
+waterAmount: "36g"
+temperature: "93℃"
+brewTime: "30秒"
 steps:
   - time: "0:00〜0:08"
     water: 0
