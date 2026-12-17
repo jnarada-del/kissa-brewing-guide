@@ -5,7 +5,7 @@ pubDate: 2026-12-17
 updatedDate: 2026-12-17
 category: "recipe-comparison"
 drinkType: "coffee"
-ratioBadge: "1:15 vs 1:2"
+ratioBadge: "1:15vs1:2"
 image: "/images/posts/drip-vs-espresso-concentration.jpg"
 imageAlt: "木のカウンターに並べた、ドリップコーヒーの入った陶器のカップと、クレマの浮かぶ小さなエスプレッソカップ。朝の自然光と湯気"
 beansOrLeaves: "豆 20g"
