@@ -6,7 +6,7 @@
 
 ## 1. 프로젝트 개요 및 기본 정보
 - **로컬 경로:** `C:\Users\jnara\.gemini\antigravity\scratch\kissa-brewing-guide`
-- **라이브 배포 URL:** `https://kissa-brewing-guide.pages.dev` (Cloudflare Pages. 같은 빌드가 `https://kissa-brewing-guide.jnarada.workers.dev`로도 서빙된다. 새 도메인을 사면 이 값 하나만 바꾸면 canonical·sitemap·RSS·OG가 함께 따라온다.)
+- **라이브 배포 URL:** `https://brewkissa.com` (2026-12-21 커스텀 도메인 연결. Cloudflare Pages `kissa-brewing-guide.pages.dev`와 `www.brewkissa.com`도 같은 빌드를 서빙하지만 canonical·sitemap·RSS·OG는 모두 brewkissa.com 기준. 주소를 바꿀 땐 `src/config/site.ts`, `astro.config.mjs`, `public/robots.txt` 세 곳.)
 - **기술 스택:** Astro 5 (`output: 'static'`), Tailwind CSS 3, `@astrojs/sitemap`, `@astrojs/rss`
 - **언어 및 톤:** `lang="ja"` (자연스러운 일본어, Warm Kissa & Minimal Magazine 톤 — 과장 없이 차분하고 수치에 근거한 실용적 문체)
 
@@ -84,7 +84,7 @@ draft: false # true로 두면 빌드에서 제외됨
    Cloudflare Pages가 `main` 브랜치를 감지해 Build command `npm run build`, Output directory `dist`로 **1~2분 내 자동 배포**한다. 수동 배포가 필요할 때만 `npx wrangler pages deploy dist --project-name=kissa-brewing-guide`를 쓴다.
    - ⚠️ `npx -y cf deploy dist`는 Cloudflare CLI가 아닌 잘못된 명령이다. 쓰지 않는다.
 3. **이력 관리:** 작업 완료 후 `guidelines/history/`에 발행 일시, 파일명, 타겟 키워드, 배포 여부를 기록한다.
-4. **배포 확인:** 푸시 1~2분 뒤 `https://kissa-brewing-guide.pages.dev/`, `/sitemap-index.xml`, 없는 URL의 404 응답을 확인한다. 반영되지 않으면 Cloudflare Pages 자동 배포 설정을 점검한다.
+4. **배포 확인:** 푸시 1~2분 뒤 `https://brewkissa.com/`, `/sitemap-index.xml`, 없는 URL의 404 응답을 확인한다. 반영되지 않으면 Cloudflare Pages 자동 배포 설정을 점검한다.
 
 ---
 
