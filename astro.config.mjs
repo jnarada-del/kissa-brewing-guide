@@ -5,7 +5,7 @@ import { rehypeTableWrapper } from './src/config/rehype-table-wrapper.mjs';
 import { rehypeCallout } from './src/config/rehype-callout.mjs';
 
 export default defineConfig({
-  site: 'https://kissa-brewing-guide.pages.dev',
+  site: 'https://brewkissa.com',
   output: 'static',
   integrations: [
     tailwind({

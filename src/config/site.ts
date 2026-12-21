@@ -3,7 +3,7 @@ export const SITE = {
   subtitle: 'おうち喫茶のための珈琲・日本茶 抽出比率ガイド',
   description:
     'ハンドドリップ珈琲、日本茶・抹茶の黄金比や湯温、抽出時間の違いを丁寧に比較・解説する、自宅喫茶のための抽出レシピガイド。',
-  url: 'https://kissa-brewing-guide.pages.dev',
+  url: 'https://brewkissa.com',
   lang: 'ja',
   locale: 'ja_JP',
   author: '喫茶比率帖 編集部',
