@@ -80,5 +80,6 @@ export const FOOTER_LINKS = [
   { label: '運営者情報', href: '/about' },
   { label: 'お問い合わせ', href: '/contact' },
   { label: 'プライバシーポリシー・免責事項', href: '/privacy-policy' },
+  { label: '利用規約', href: '/terms' },
   { label: 'RSS', href: '/rss.xml' },
 ] as const;
