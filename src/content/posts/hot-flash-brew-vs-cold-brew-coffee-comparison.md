@@ -10,7 +10,7 @@ imageAlt: "窓辺の木のテーブルに並べたアイスコーヒーの支度
 beansOrLeaves: "20g/50g"
 waterAmount: "湯150/水500"
 temperature: "93℃/常温"
-brewTime: "3分/8時間"
+brewTime: "3分/8h"
 steps:
   - time: "0:00〜0:40"
     water: 40
