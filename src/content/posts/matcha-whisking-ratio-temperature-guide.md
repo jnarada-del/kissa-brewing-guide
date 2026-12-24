@@ -8,7 +8,7 @@ ratioBadge: "2g:60ml / 80℃"
 image: "/images/posts/matcha-whisking-ratio-temperature-guide.jpg"
 imageAlt: "木のテーブルの上の黒い抹茶茶碗に、きめ細かい泡が立った緑色の抹茶。右に立てた竹の茶筅と、茶杓を載せた陶器の茶杓置き"
 beansOrLeaves: "抹茶 2g"
-waterAmount: "湯 60ml"
+waterAmount: "60ml"
 temperature: "80℃"
 brewTime: "15秒"
 steps:
