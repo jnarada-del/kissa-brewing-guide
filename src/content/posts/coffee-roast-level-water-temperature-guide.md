@@ -9,7 +9,7 @@ image: "/images/posts/coffee-roast-level-water-temperature-guide.jpg"
 imageAlt: "木のテーブルの上に、浅煎り・中煎り・深煎りの豆を盛った小さな器を3つ並べ、奥にガラスのV60ドリッパーと黒い細口ケトルを置いた静物"
 beansOrLeaves: "豆 15g"
 waterAmount: "225ml"
-temperature: "83-93℃"
+temperature: "83-93"
 brewTime: "2:30"
 steps:
   - time: "0:00〜0:30"
