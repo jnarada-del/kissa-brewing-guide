@@ -10,7 +10,7 @@ imageAlt: "木のテーブルの上に並んだガラス製フレンチプレス
 beansOrLeaves: "豆 15g"
 waterAmount: "225ml"
 temperature: "93℃"
-brewTime: "4分/2:30"
+brewTime: "4/2:30"
 steps:
   - time: "0:00〜0:15"
     water: 0
