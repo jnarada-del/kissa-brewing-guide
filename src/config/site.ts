@@ -21,7 +21,7 @@ export const ADSENSE: {
   client: string;
   slots: Record<'in-article' | 'after-recipe', string>;
 } = {
-  client: '',
+  client: 'ca-pub-3309024406467177',
   slots: {
     'in-article': '',
     'after-recipe': '',
