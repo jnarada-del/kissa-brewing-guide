@@ -9,7 +9,7 @@ ratioBadge: "200g / 遮光密閉"
 image: "/images/posts/coffee-canister-selection-guide.jpg"
 imageAlt: "明るい窓辺の木のテーブルに並んだ3つのコーヒーキャニスター。左からマットブラックのステンレス、木のふたの白い陶器、中が見えるガラスで、手前の小さな木皿に中煎りのコーヒー豆が盛られている"
 beansOrLeaves: "豆 200g"
-waterAmount: "約700ml"
+waterAmount: "700ml"
 temperature: "冷暗所"
 brewTime: "2〜4週"
 steps:
