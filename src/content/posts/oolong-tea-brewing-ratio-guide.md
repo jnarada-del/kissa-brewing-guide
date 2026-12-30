@@ -10,8 +10,8 @@ image: "/images/posts/oolong-tea-brewing-ratio-guide.jpg"
 imageAlt: "木のテーブルに置かれた小さな陶器の急須と、琥珀色の烏龍茶を注いだ白い小杯。小皿には丸まった烏龍茶の茶葉、奥にガラスの茶海とケトル"
 beansOrLeaves: "茶葉 6g"
 waterAmount: "150ml"
-temperature: "95〜100"
-brewTime: "45秒〜1分"
+temperature: "95-100"
+brewTime: "1分"
 steps:
   - time: "0:00〜0:10"
     water: 0
